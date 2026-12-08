@@ -24,7 +24,7 @@
 <main class="doc">
   <p class="eyebrow">For Salesforce admins</p>
   <h1>Install and set up Feldavi</h1>
-  <p class="lead">About 30 minutes, once. After that your team sets up the app themselves with a QR code.</p>
+  <p class="lead">About 15 minutes, once. After that your team sets up the app themselves with a QR code.</p>
 
   <h2>Before you start</h2>
   <ul>
@@ -38,12 +38,11 @@
       <h3>Install the Feldavi package</h3>
       <p>Adds the Feldavi Setup console, the mobile configuration API and the Feldavi Admin and Feldavi User permission sets.
       Install in a sandbox first if your company requires it.</p>
-      <div class="notice"><strong>Available when Feldavi launches on the App Store.</strong> The installation links will appear
-      here. For early access, email <a href="mailto:support@feldavi.com">support@feldavi.com</a>.</div>
       <div class="actions" style="justify-content:flex-start">
-        <span class="button disabled" aria-disabled="true">Install in Production</span>
-        <span class="button disabled" aria-disabled="true">Install in Sandbox</span>
+        <a class="button" href="https://login.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000qUhxAAE" rel="noopener">Install in Production</a>
+        <a class="button" href="https://test.salesforce.com/packaging/installPackage.apexp?p0=04tfj000000qUhxAAE" rel="noopener">Install in Sandbox</a>
       </div>
+      <p class="fine">If your org uses a My Domain login page, sign in there first and then open the link.</p>
       <p class="fine">When you install, choose <strong>Install for Admins Only</strong>: access is given with the Feldavi
       permission sets in the next step. When asked, approve access to the AI provider sites (used only if you turn on AI).</p>
     </li>
@@ -54,14 +53,12 @@
       as Public Read Only so reps can load the workspace settings (they contain no secrets).</p>
     </li>
     <li>
-      <h3>Create the app connection</h3>
-      <p>In Setup, open <strong>External Client App Manager</strong> and create an app with OAuth enabled:</p>
-      <ul>
-        <li>Callback URL: <code>feldavi://oauth/callback</code></li>
-        <li>OAuth scopes: <em>Manage user data via APIs (api)</em> and <em>Perform requests at any time (refresh_token, offline_access)</em></li>
-        <li>Turn on <strong>PKCE</strong> and turn off <strong>Require secret for Web Server Flow</strong>. No client secret is used.</li>
-      </ul>
-      <p>Copy the consumer key and paste it in <strong>Feldavi Setup → Workspace → Salesforce sign-in</strong>.</p>
+      <h3>Check the sign-in app</h3>
+      <p>The package includes the <strong>Feldavi</strong> sign-in app (an External Client App), so there is nothing to create.
+      By default every user can sign in; to limit it, open <strong>External Client App Manager → Feldavi → Policies</strong>
+      and choose <em>Admin approved users are pre-authorized</em>, then add your profiles or permission sets.</p>
+      <p class="fine">Prefer your own app connection? Create one with callback <code>feldavi://oauth/callback</code>, PKCE on and
+      no client secret, and paste its consumer key in <strong>Feldavi Setup → Workspace → Salesforce sign-in</strong>.</p>
     </li>
     <li>
       <h3>Configure the workspace</h3>
